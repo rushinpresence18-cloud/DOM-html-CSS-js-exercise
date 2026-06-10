@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Magical Spell Generator</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+            min-height: 100vh;
+            margin: 0;
+
+            background: linear-gradient(
+                135deg,
+                red,
+                orange,
+                yellow,
+                green,
+                blue,
+                indigo,
+                violet
+            );
+
+            background-size: 400% 400%;
+            animation: rainbow 10s ease infinite;
+        }
+
+        @keyframes rainbow {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        h1 {
+            color: white;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        h2 {
+            color: white;
+            text-shadow: 2px 2px 5px purple;
+        }
+
+        #spellArea {
+            width: 400px;
+            min-height: 150px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 3px solid purple;
+            border-radius: 15px;
+            background-color: rgba(255,255,255,0.9);
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 0 20px purple;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: background-color 0.5s ease;
+        }
+
+        button {
+            padding: 12px 24px;
+            margin: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        #generateButton {
+            background-color: purple;
+            color: white;
+        }
+
+        #resetButton {
+            background-color: crimson;
+            color: white;
+        }
+
+        #ingredientsList {
+            list-style-type: none;
+            padding: 15px;
+            margin: 25px auto;
+            width: 250px;
+            background-color: rgba(255,255,255,0.9);
+            border: 3px solid purple;
+            border-radius: 15px;
+            box-shadow: 0 0 15px purple;
+        }
+
+        #ingredientsList li {
+            margin: 10px 0;
+            padding: 12px;
+            background: linear-gradient(to right, violet, deepskyblue);
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        #ingredientsList li:hover {
+            transform: scale(1.05);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Welcome to the Magical Spell Generator!</h1>
+
+    <div id="spellArea">
+        Your magical spell will appear here...
+    </div>
+
+    <button id="generateButton">Generate Spell</button>
+    <button id="resetButton">Reset</button>
+
+    <h2>🧪 Magical Ingredients 🧪</h2>
+
+    <ul id="ingredientsList">
+        <li>Dragon Scale</li>
+        <li>Phoenix Feather</li>
+        <li>Unicorn Horn</li>
+    </ul>
+
+    <script>
+
+        const generateButton = document.getElementById("generateButton");
+        const resetButton = document.getElementById("resetButton");
+        const spellArea = document.getElementById("spellArea");
+
+        const spells = {
+            "Phoenix Feather": {
+                name: "Inferno Burst",
+                effect: "Summons a blazing firestorm that engulfs enemies."
+            },
+
+            "Dragon Scale": {
+                name: "Rise Again",
+                effect: "Revives the caster and restores lost energy."
+            },
+
+            "Unicorn Horn": {
+                name: "Sacred Healing",
+                effect: "Removes curses and fully restores health."
+            }
+        };
+
+        function getRandomColor() {
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+
+            return `rgb(${r}, ${g}, ${b})`;
+        }
+
+        generateButton.addEventListener("click", function () {
+
+            let countdown = 3;
+            spellArea.innerHTML = `<h2>${countdown}</h2>`;
+
+            const timer = setInterval(function () {
+
+                countdown--;
+
+                if (countdown > 0) {
+                    spellArea.innerHTML = `<h2>${countdown}</h2>`;
+                }
+
+                else {
+
+                    clearInterval(timer);
+
+                    const ingredients =
+                        Object.keys(spells);
+
+                    const randomIngredient =
+                        ingredients[Math.floor(Math.random() * ingredients.length)];
+
+                    spellArea.innerHTML = `
+                        <h2>${spells[randomIngredient].name}</h2>
+                        <p><strong>Ingredient:</strong> ${randomIngredient}</p>
+                        <p>${spells[randomIngredient].effect}</p>
+                    `;
+
+                    spellArea.style.backgroundColor =
+                        getRandomColor();
+                }
+
+            }, 1000);
+
+        });
+
+        resetButton.addEventListener("click", function () {
+
+            spellArea.innerHTML =
+                "Your magical spell will appear here...";
+
+            spellArea.style.backgroundColor =
+                "rgba(255,255,255,0.9)";
+        });
+
+    </script>
+
+</body>
+</html>
+```
